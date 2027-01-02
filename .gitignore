@@ -1,0 +1,26 @@
+# Keep Kaggle inputs and outputs out of the repository.
+data/
+input/
+private/
+output/
+outputs/
+*.csv
+!public-scores.csv
+*.zip
+*.gz
+*.parquet
+*.npy
+*.npz
+*.pt
+*.pkl
+*.joblib
+*.cbm
+*.ipynb
+*.bin
+catboost_info/
+*.log
+.env
+.venv/
+kaggle.json
+__pycache__/
+.DS_Store

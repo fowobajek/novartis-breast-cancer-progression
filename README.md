@@ -4,17 +4,28 @@
 
 [Competition](https://www.kaggle.com/competitions/novartis-breastcancer/overview) · [Public leaderboard](https://www.kaggle.com/competitions/novartis-breastcancer/leaderboard) · [Rules](https://www.kaggle.com/competitions/novartis-breastcancer/rules)
 
-## Public results
+## Version 12 · Shared-weight ensemble
 
-| Submitted notebook | Public C-index |
-|---|---:|
-| Version 2 | 0.68 |
-| **Version 4** | **0.69** |
-| Version 7 | 0.68 |
+[Run the models](version12/README.md) · [Python implementation](version12/model.py) · [Validation](Validation.md) · [Public results as CSV](public-scores.csv)
 
-Kaggle displayed these scores on 1 January 2027. Version 4 remains the strongest public entry. Scoring is ongoing and final private results are pending.
+**Kaggle scored Version 12 at 0.69.** Its registry C-index was 0.70449 across 120 validation folds and 0.70077 across 48 additional splits. Kaggle evaluates the registry and clinical trial separately, then gives them equal weight. The available training labels cover only the registry.
 
-[Validation details](Validation.md) · [Public results as CSV](public-scores.csv)\n\n## What changed
+The trial branch retains Version 4. The registry branch uses 31 risk scores. Five learners share a weight at each of two scales, reducing the number of fitted coefficients from 60 to 52. This lets the model use their common signal when the treatment-sequence score puts two people close together.
+
+## Scored entries
+
+| Kaggle notebook | Main change | Public C-index |
+|---|---|---:|
+| 2 | Study-specific ranking | 0.68 |
+| 4 | Treatment timing and follow-up weighting | **0.69** |
+| 7 | Treatment history and early measurements | 0.68 |
+| 9 | Ranked Cox ensemble | 0.68 |
+| 10 | Treatment pairs with complete setting information | **0.69** |
+| 12 | Shared coefficients across five model families | **0.69** |
+
+Kaggle displayed these scores to two decimal places. At 05:28 UTC on 2 January 2027, the team ranked 4,241 of 5,455, unchanged by the latest submission. The final private leaderboard is pending.
+
+## Earlier comparisons
 
 I combined regularized survival models and pairwise ranking with a kernel model that compares patients using information available by the prediction cutoff. Version 4 added treatment timing and follow-up weighting. Version 7 focused interactions on treatment history, disease grade and early changes in clinical measurements.
 
@@ -24,6 +35,8 @@ On the same 300 registry validation folds, the mean C-index rose from 0.67503 fo
 
 Kaggle gives equal weight to concordance in clinical trial and registry patients. Local validation can measure only registry performance. The public leaderboard also uses a subset of the hidden test set. Better within-registry rankings therefore do not guarantee a better competition score. The available results cannot isolate which group accounts for the difference.
 
-The project is a competition exercise with no clinical use. The notebook, competition data, fitted models and patient-level predictions remain private.
+## Scope and privacy
+
+This project is for the Kaggle competition only. It has no clinical use. The public source trains the models from authorized inputs. Competition data, fitted parameters, individual predictions and the scored Kaggle notebook remain private.
 
 [All three projects](https://fowobajek.github.io/kaggle/)
